@@ -1,0 +1,49 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+        counter.innerText = '0';
+        const updateCounter = () => {
+            const target = +counter.getAttribute('data-target');
+            const current = +counter.innerText;
+    
+            const increment = target / 80;
+            
+            if (current < target) {
+                
+                counter.innerText = Math.ceil(current + increment);
+                
+                setTimeout(updateCounter, 20);
+            } else {
+                
+                counter.innerText = target.toLocaleString('en-US');
+            }
+        };
+        
+        updateCounter();
+    });
+});
+
+
+
+
+
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('appear');
+        }
+    });
+}, {
+    threshold: 0.15 // Kartın 15%-i görünəndə animasiya işə düşsün
+});
+const missionCard = document.querySelector('.fade-in-element');
+if (missionCard) {
+    observer.observe(missionCard);
+}
+
+
+
+
+
